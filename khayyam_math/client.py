@@ -57,6 +57,7 @@ _DEFAULT_MODELS = {
     "openai":    "gpt-4o",
     "qwen":      "khayyam-math/khayyam-math-qwen2.5-7b-v4",
     "qwen-vllm": "khayyam-v4",
+    "gemini":    "gemini-3.5-flash-lite",   # free tier of the Gemini API (key from aistudio.google.com/apikey, project without billing)
 }
 
 
@@ -101,6 +102,13 @@ class KhayyamMath:
                 model=model,
                 api_key=api_key or os.environ.get("OPENAI_API_KEY"),
                 base_url=base_url,
+                **kwargs,
+            )
+        elif provider == "gemini":
+            from .providers.gemini_provider import GeminiProvider
+            self._backend = GeminiProvider(
+                model=model,
+                api_key=api_key or os.environ.get("GEMINI_API_KEY"),
                 **kwargs,
             )
         elif provider == "qwen":

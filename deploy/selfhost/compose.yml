@@ -132,15 +132,17 @@ services:
       # 2026-08-10, so the fast generation/review role is now the GPT-5.6
       # fast tier with reasoning switched off (5.7 s vs 13.5 s at low),
       # and reasoning is reserved for the final-retry auditor.
-      SEVIM_VLLM_URL: "https://api.openai.com/v1"
-      SEVIM_VLLM_MODEL: "gpt-5.6-luna"
-      SEVIM_FORCE_ACTIVE_MODEL: "gpt-5.6-luna"
+      SEVIM_VLLM_URL: "https://generativelanguage.googleapis.com/v1beta/openai"
+      SEVIM_VLLM_MODEL: "gemini-3.5-flash-lite"
+      SEVIM_FORCE_ACTIVE_MODEL: "gemini-3.5-flash-lite"
       SEVIM_REVIEW_MODE: "vision"
-      SEVIM_REVIEW_MODEL: "gpt-5.6-luna"
-      SEVIM_REVIEW_ESCALATE_MODEL: "gpt-5.5"
+      SEVIM_REVIEW_MODEL: "gemini-3.5-flash-lite"
+      SEVIM_REVIEW_ESCALATE_MODEL: "gemini-3.5-flash"
       SEVIM_GPT5_REASONING_EFFORT: "low"
       SEVIM_GPT5_NO_REASONING_MODELS: "gpt-5.6-luna"
       SEVIM_TTS_MODEL: "tts-1"
+      SEVIM_PRIMER_MODEL: "gemini-3.5-flash-lite"
+      SEVIM_TTS_BACKEND: "piper"
 
       # ── Taxonomy / answer cache ────────────────────────────────────
       SEVIM_ANSWER_CACHE: "1"

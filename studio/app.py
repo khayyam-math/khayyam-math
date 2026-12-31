@@ -555,7 +555,9 @@ async def _execute_tool(
     # to an empty string and the chat falls through to figure-only mode.
     from studio.express import generate_theory_primer
     _openai_key = os.environ.get("OPENAI_API_KEY")
-    primer_url = "https://api.openai.com/v1"
+    # The primer follows the figure backend's endpoint (SEVIM_PRIMER_URL, else SEVIM_VLLM_URL, else OpenAI), so a Gemini
+    # or other OpenAI-compatible backend works without an OpenAI key.
+    primer_url = (os.environ.get("SEVIM_PRIMER_URL") or os.environ.get("SEVIM_VLLM_URL") or "https://api.openai.com/v1").rstrip("/")
     primer_model = os.environ.get("SEVIM_PRIMER_MODEL", "gpt-4o-mini")
 
     # Detect the user's language once; reuse for primer + localiser.
